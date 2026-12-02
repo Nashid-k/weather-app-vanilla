@@ -6,17 +6,25 @@ const error404 = document.querySelector('.not-found');
 
 search.addEventListener('click', () => {
 
-    const APIKey = '595a06e432137b1e1e2611084962ff56';
+    const APIKey = window.WEATHER_API_KEY || "";
     const city = document.querySelector('.search-box input').value;
 
-    if (city === '')
-        return;
+    if (city.trim() === '') return;
 
-    fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${APIKey}`)
-        .then(response => response.json())
+    if (!APIKey) {
+        error404.querySelector('p').textContent = 'Configure WEATHER_API_KEY in config.js to load weather data.';
+        error404.style.display = 'block';
+        return;
+    }
+
+    fetch(`https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city.trim())}&units=metric&appid=${APIKey}`)
+        .then(response => {
+            if (!response.ok) throw new Error('Weather request failed');
+            return response.json();
+        })
         .then(json => {
 
-            if (json.cod === '404') {
+            if (Number(json.cod) === 404) {
                 container.style.height = '400px';
                 weatherBox.style.display = 'none';
                 weatherDetails.style.display = 'none';
@@ -63,10 +71,10 @@ search.addEventListener('click', () => {
                     image.src = '';
             }
 
-            temperature.innerHTML = `${parseInt(json.main.temp)}<span>°C</span>`;
-            description.innerHTML = `${json.weather[0].description}`;
-            humidity.innerHTML = `${json.main.humidity}%`;
-            wind.innerHTML = `${parseInt(json.wind.speed)}Km/h`;
+            temperature.textContent = `${Math.round(json.main.temp)}°C`;
+            description.textContent = json.weather[0].description;
+            humidity.textContent = `${json.main.humidity}%`;
+            wind.textContent = `${Math.round(json.wind.speed * 3.6)} km/h`;
 
        
             weatherBox.style.display = '';
@@ -75,5 +83,13 @@ search.addEventListener('click', () => {
             weatherDetails.classList.add('fadeIn');
             container.style.height = '590px';
 
+        })
+        .catch(() => {
+            container.style.height = '400px';
+            weatherBox.style.display = 'none';
+            weatherDetails.style.display = 'none';
+            error404.querySelector('p').textContent = 'Unable to load weather data. Check the city and try again.';
+            error404.style.display = 'block';
+            error404.classList.add('fadeIn');
         });
 });

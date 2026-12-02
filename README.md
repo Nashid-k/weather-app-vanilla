@@ -1,53 +1,11 @@
-<!-- ══════════════════════════════════════════════════════════════════ -->
-<!--                     NASHID K  —  PROJECT METRICS                   -->
-<!-- ══════════════════════════════════════════════════════════════════ -->
+# Weather App
 
-# 🚀 Weather-App
+A small responsive weather lookup page built with HTML, CSS, and vanilla JavaScript. It requests current weather from OpenWeather and shows temperature, conditions, humidity, and wind speed for a searched city.
 
-<p align="center">
-  
-</p>
+## Run locally
 
-<p align="center">
-  <strong>A modern web application built with CSS.</strong>
-</p>
+1. Copy `config.example.js` to `config.js`.
+2. Add your OpenWeather API key to `config.js`.
+3. Open `index.html` directly or serve the folder with a static server.
 
----
-
-## 📌 Project Overview
-This repository contains **Weather-App**, engineered with modern design standards, modular structures, and clean coding architectures.
-
-### ✨ Core Features
-*   **Responsive Design:** Optimized layout for mobile, tablet, and desktop views.
-*   **Clean Codebase:** Highly organized module structures for easy navigation.
-
----
-
-## 📂 Project Architecture
-
-```text
-├── models/       # Database validation models
-├── routes/       # API endpoints and routers
-├── index.js      # Main runtime entry point
-└── package.json  # Project configurations
-```
-
----
-
-## ⚙️ Local Development Setup
-
-1. **Clone the Repository:**
-   ```bash
-   git clone https://github.com/Nashid-k/Weather-App.git
-   cd Weather-App
-   ```
-
-2. **Run the Project:**
-   Simply open `index.html` in a web browser, or host it locally using a server extension (e.g. Live Server).
-
----
-
-## 🛡️ Security & Best Practices Implemented
-*   **Strict Separations:** Modular separation between config, logic, and view components.
-*   **Environment Configuration:** Secure variables kept out of repository scopes via dotenv.
-*   **Git Standards:** Maintained clean histories and semantic commit protocols.
+`config.js` is ignored by Git to avoid committing a key. A browser-based app cannot keep an API key secret from its visitors; use a restricted key and a server-side proxy for a production deployment. Rotate any key previously committed to this repository.
